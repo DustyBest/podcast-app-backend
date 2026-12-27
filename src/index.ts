@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { getEpisodes } from './utils/rss';
+import { getSpeech, MAX_TEXT_LENGTH, TtsError } from './utils/tts';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,11 +21,15 @@ app.get('/api/episodes', async (_req, res) => {
 
 // Add the ElevenLabs TTS proxy route
 app.get('/api/tts', async (req, res) => {
-  const text = req.query.text as string | undefined;
-  const voiceId = (req.query.voice as string) || 'XrExE9yKIg1WjnnlVkGX';
+  const text = typeof req.query.text === 'string' ? req.query.text.trim() : '';
 
   if (!text) {
     res.status(400).json({ error: 'Text query parameter is required' });
+    return;
+  }
+
+  if (text.length > MAX_TEXT_LENGTH) {
+    res.status(400).json({ error: `Text must be ${MAX_TEXT_LENGTH} characters or fewer` });
     return;
   }
 
@@ -36,41 +41,19 @@ app.get('/api/tts', async (req, res) => {
   }
 
   try {
-    const response = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
-      {
-        method: 'POST',
-        headers: {
-          'xi-api-key': apiKey,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          text,
-          model_id: 'eleven_flash_v2_5',
-          voice_settings: {
-            stability: 0.5,
-            similarity_boost: 0.75,
-          },
-        }),
-      }
-    );
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error('ElevenLabs API error:', response.status, errorText);
-      res.status(response.status).json({ error: 'ElevenLabs TTS synthesis failed' });
-      return;
-    }
-
-    const audioBuffer = await response.arrayBuffer();
+    const audio = await getSpeech(text, apiKey);
     res.set({
       'Content-Type': 'audio/mpeg',
-      'Content-Length': audioBuffer.byteLength.toString(),
+      'Content-Length': audio.byteLength.toString(),
       'Cache-Control': 'public, max-age=86400',
     });
 
-    res.send(Buffer.from(audioBuffer));
+    res.send(audio);
   } catch (err) {
+    if (err instanceof TtsError) {
+      res.status(err.status).json({ error: err.message });
+      return;
+    }
     console.error('TTS endpoint exception:', err);
     res.status(500).json({ error: 'Internal server error during TTS synthesis' });
   }

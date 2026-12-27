@@ -92,6 +92,7 @@ npm start
 ```bash
 PORT=3000                    # Server port (default: 3000)
 NODE_ENV=development         # Environment mode
+TTS_DAILY_CHAR_LIMIT=2000    # Max characters sent to ElevenLabs per day (default: 2000)
 ```
 
 ## 📊 API Response Format
