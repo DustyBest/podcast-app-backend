@@ -9,9 +9,12 @@ const feeds = [
     'https://feeds.npr.org/500005/podcast.xml', // NPR News Now
     'https://podcast.voice.api.bbci.co.uk/rss/audio/p002vsmz?api_key=JqAy8fGqi8lpxLsr3WaGxyG31AZ5URMr',
     'https://feeds.megaphone.fm/ign-game-entertainment-news',
+    'https://feed.podbean.com/ittybittygamingnews/feed.xml', // Itty Bitty Gaming News
     'https://video-api.wsj.com/podcast/rss/wsj/tech-news-briefing',
+    'https://feeds.publicradio.org/public_feeds/marketplace-tech', // Marketplace Tech
+    'https://feeds.npr.org/510325/podcast.xml', // The Indicator from Planet Money
+    'https://feeds.npr.org/510351/podcast.xml', // Short Wave
     'https://feeds.megaphone.fm/ESP4070128464',
-    'https://feeds.megaphone.fm/CBS8358037229',
     'http://www3.nhk.or.jp/rj/podcast/rss/english.xml'
 ];
 
