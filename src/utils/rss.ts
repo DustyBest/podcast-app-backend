@@ -12,6 +12,7 @@ const feeds = [
     'https://feed.podbean.com/ittybittygamingnews/feed.xml', // Itty Bitty Gaming News
     'https://video-api.wsj.com/podcast/rss/wsj/tech-news-briefing',
     'https://feeds.publicradio.org/public_feeds/marketplace-tech', // Marketplace Tech
+    'https://hashtagtrending.libsyn.com/rss', // Hashtag Trending
     'https://feeds.npr.org/510325/podcast.xml', // The Indicator from Planet Money
     'https://feeds.npr.org/510351/podcast.xml', // Short Wave
     'https://feeds.megaphone.fm/ESP4070128464',
